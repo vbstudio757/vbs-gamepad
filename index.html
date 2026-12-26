@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PadLink</title>
+<style>
+:root{--bg:#f3f5fc;--card:#fff;--fg:#111a30;--line:#c9d2ea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#080c19;--card:#111a30;--fg:#eef3ff;--line:#263659;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px}
+h1{font-size:48px;margin:24px 0 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 24px;margin:20px 0}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 20px;margin:4px 8px 4px 0;font:600 16px system-ui,sans-serif;background:linear-gradient(120deg,#2ad3ff,#9b5bff);color:#080c19;text-decoration:none;cursor:pointer}
+[lang=ru] [data-l=en],[lang=en] [data-l=ru]{display:none}
+</style></head><body><main>
+<button class="btn" id="lang">RU / EN</button>
+<h1>PadLink</h1>
+<div data-l="ru">
+<p>Телефон вместо геймпада для Windows 11. Откройте эту страницу на компьютере и скачайте программу.</p>
+<section><h2>Как подключиться</h2><ol>
+<li>Установите PadLink на компьютер и на телефон.</li>
+<li>Подключите оба устройства к одной сети Wi-Fi.</li>
+<li>На компьютере нажмите Start PadLink Server. Если Windows спросит про сеть, разрешите частные сети.</li>
+<li>На телефоне выберите игрока и стиль, затем нажмите SCAN QR или введите IP-адрес.</li>
+<li>Второй игрок подключается так же, выбрав Player 2.</li></ol></section>
+<section><h2>Конфиденциальность</h2><p>PadLink не собирает и не продаёт личные данные. Камера нужна только для чтения QR-кода. Нажатия кнопок передаются на ваш компьютер по локальной сети.</p></section>
+</div>
+<div data-l="en">
+<p>Use your phone as a gamepad for Windows 11. Open this page on your PC and download the app.</p>
+<section><h2>How to connect</h2><ol>
+<li>Install PadLink on your PC and your phone.</li>
+<li>Connect both devices to the same Wi-Fi network.</li>
+<li>On the PC, click Start PadLink Server. If Windows asks about network access, allow private networks.</li>
+<li>On the phone, choose a player and a style, then tap SCAN QR or enter the IP address.</li>
+<li>The second player connects the same way and chooses Player 2.</li></ol></section>
+<section><h2>Privacy</h2><p>PadLink does not collect or sell personal data. The camera is used only to read the QR code. Button presses are sent to your PC over your local network.</p></section>
+</div>
+<p><a class="btn" id="get" href="#"><span data-l="ru">Скачать для Windows</span><span data-l="en">Download for Windows</span></a>
+<button class="btn" id="copy"><span data-l="ru">Копировать ссылку</span><span data-l="en">Copy link</span></button> <span id="done" role="status"></span></p>
+</main>
+<script>
+const root = document.documentElement;
+if (!navigator.language.startsWith('ru')) root.lang = 'en';
+document.getElementById('lang').onclick = () => root.lang = root.lang === 'ru' ? 'en' : 'ru';
+// Works on GitHub Pages: NAME.github.io/REPO/
+const owner = location.hostname.split('.')[0];
+const repo = location.pathname.split('/')[1] || location.hostname;
+document.getElementById('get').href = `https://github.com/${owner}/${repo}/releases/latest/download/PadLink-Setup.exe`;
+document.getElementById('copy').onclick = () => navigator.clipboard.writeText(location.href)
+  .then(() => document.getElementById('done').textContent = '✓');
+</script></body></html>
