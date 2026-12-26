@@ -34,7 +34,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 <section><h2>Privacy</h2><p>VBS Gamepad does not collect or sell personal data. The camera is used only to read the QR code. Button presses are sent to your PC over your local network.</p></section>
 </div>
 <p><a class="btn" id="get" href="#"><span data-l="ru">Скачать для Windows</span><span data-l="en">Download for Windows</span></a>
-<a class="btn" id="apk" href="#"><span data-l="ru">Скачать для Android</span><span data-l="en">Download for Android</span></a>
+<a class="btn" id="apk" href="#"><span data-l="ru">Открыть в Google Play</span><span data-l="en">Get it on Google Play</span></a>
 <button class="btn" id="copy"><span data-l="ru">Копировать ссылку</span><span data-l="en">Copy link</span></button> <span id="done" role="status"></span></p>
 </main>
 <script>
@@ -45,7 +45,7 @@ document.getElementById('lang').onclick = () => root.lang = root.lang === 'ru' ?
 const owner = location.hostname.split('.')[0];
 const repo = location.pathname.split('/')[1] || location.hostname;
 document.getElementById('get').href = `https://github.com/${owner}/${repo}/releases/latest/download/VBSGamepad-Setup.exe`;
-document.getElementById('apk').href = document.getElementById('get').href.replace('VBSGamepad-Setup.exe', 'VBSGamepad.apk');
+document.getElementById('apk').href = 'https://play.google.com/store/apps/details?id=com.vbsstudio.gamepad';
 document.getElementById('copy').onclick = () => navigator.clipboard.writeText(location.href)
   .then(() => document.getElementById('done').textContent = '✓');
 </script></body></html>
